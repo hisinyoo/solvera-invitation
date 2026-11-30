@@ -165,5 +165,23 @@
     updateCountdown();
     setInterval(updateCountdown,1000);
   </script>
+
+  <audio id="musikUndangan" loop preload="auto">
+  <source src="musik-jawa.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const tombol = document.querySelector(".gold-btn");
+  const musik = document.getElementById("musikUndangan");
+
+  tombol.addEventListener("click", function () {
+    musik.volume = 0.35;
+    musik.play().catch(error => {
+      console.log("Musik belum dapat diputar:", error);
+    });
+  });
+});
+</script>
 </body>
 </html>
